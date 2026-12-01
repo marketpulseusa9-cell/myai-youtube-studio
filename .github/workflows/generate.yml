@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Python requirements
+      - name: Install requirements
         run: pip install -r requirements.txt
 
       - name: Install FFmpeg
@@ -31,7 +31,10 @@ jobs:
       - name: Generate vehicle image
         run: python generate.py
 
-      - name: Generate vehicle video
+      - name: Generate background music
+        run: python music.py
+
+      - name: Generate video with music
         run: python video.py
 
       - name: Save generated files
