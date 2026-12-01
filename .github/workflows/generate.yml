@@ -1,5 +1,5 @@
 
-name: Generate Vehicle Image
+name: Generate Vehicle Short
 
 on:
   workflow_dispatch:
@@ -20,15 +20,23 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install requirements
+      - name: Install Python requirements
         run: pip install -r requirements.txt
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
 
       - name: Generate vehicle image
         run: python generate.py
 
-      - name: Save generated image
+      - name: Generate vehicle video
+        run: python video.py
+
+      - name: Save generated files
         uses: actions/upload-artifact@v4
         with:
-          name: vehicle-concept
-          path: output/vehicle_concept.png
+          name: vehicle-short-files
+          path: output/
           
