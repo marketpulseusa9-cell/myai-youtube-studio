@@ -1,0 +1,34 @@
+
+name: Generate Vehicle Image
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Generate vehicle image
+        run: python generate.py
+
+      - name: Save generated image
+        uses: actions/upload-artifact@v4
+        with:
+          name: vehicle-concept
+          path: output/vehicle_concept.png
+          
